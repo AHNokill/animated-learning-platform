@@ -6,6 +6,7 @@ import {
   Plus,
   Search,
   Layers,
+  Clapperboard,
 } from "lucide-react";
 
 const navigation = [
@@ -24,6 +25,11 @@ const navigation = [
     path: "/create",
     icon: Plus,
   },
+  {
+  label: "My Animations",
+  path: "/animations",
+  icon: Clapperboard,
+},
 ];
 
 export default function AppLayout() {
