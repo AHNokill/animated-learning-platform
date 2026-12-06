@@ -1,0 +1,482 @@
+FRONTEND ARCHITECTURE ANALYSIS REPORT
+Generated automatically. Read-only analysis.
+
+================================================================================
+1. COMPLETE DIRECTORY STRUCTURE
+================================================================================
+src/
+├── assets
+│   ├── hero.png
+│   ├── react.svg
+│   └── vite.svg
+├── components
+│   ├── shared
+│   │   └── ThemeToggle.tsx
+│   └── ui
+│       ├── avatar.tsx
+│       ├── badge.tsx
+│       ├── button.tsx
+│       ├── card.tsx
+│       ├── dialog.tsx
+│       ├── dropdown-menu.tsx
+│       ├── input.tsx
+│       ├── progress.tsx
+│       ├── select.tsx
+│       ├── separator.tsx
+│       ├── sheet.tsx
+│       ├── sidebar.tsx
+│       ├── skeleton.tsx
+│       ├── tabs.tsx
+│       ├── textarea.tsx
+│       └── tooltip.tsx
+├── features
+│   ├── animations
+│   │   ├── components
+│   │   │   ├── SegmentTreePlayer.tsx
+│   │   │   └── SegmentTreeVisualizer.tsx
+│   │   ├── data
+│   │   │   └── segmentTree.ts
+│   │   ├── engines
+│   │   │   └── segmentTree.ts
+│   │   └── types.ts
+│   ├── auth
+│   ├── courses
+│   │   ├── api
+│   │   │   └── courseService.ts
+│   │   ├── data
+│   │   │   ├── mockCourses.ts
+│   │   │   └── mockCourses.ts.backup
+│   │   ├── hooks
+│   │   │   ├── useCourse.ts
+│   │   │   └── useCourses.ts
+│   │   └── types
+│   │       └── index.ts
+│   ├── lessons
+│   │   ├── components
+│   │   │   ├── AnimationBlockRenderer.tsx
+│   │   │   ├── ImageBlockRenderer.tsx
+│   │   │   ├── LessonContentRenderer.tsx
+│   │   │   ├── PlaygroundBlockRenderer.tsx
+│   │   │   ├── QuizBlockRenderer.tsx
+│   │   │   └── TextBlockRenderer.tsx
+│   │   ├── data
+│   │   │   ├── mockLessonContent.ts
+│   │   │   └── mockLessons.ts
+│   │   └── types.ts
+│   ├── playground
+│   │   ├── components
+│   │   │   └── SQLPlayground.tsx
+│   │   └── lib
+│   │       └── sqlite.ts
+│   └── quizzes
+├── hooks
+│   └── use-mobile.ts
+├── layouts
+│   └── AppLayout.tsx
+├── lib
+│   └── utils.ts
+├── mocks
+├── pages
+│   ├── CourseDetailsPage.tsx
+│   ├── DiscoverPage.tsx
+│   └── LearningPage.tsx
+├── routes
+│   └── index.tsx
+├── services
+├── types
+├── App.css
+├── App.tsx
+├── index.css
+└── main.tsx
+
+================================================================================
+2. FILE STATISTICS
+================================================================================
+Total source files: 49
+.tsx: 33
+.ts: 14
+.css: 2
+
+================================================================================
+3. COMPLETE SOURCE FILE LIST
+================================================================================
+src/App.css
+src/App.tsx
+src/components/shared/ThemeToggle.tsx
+src/components/ui/avatar.tsx
+src/components/ui/badge.tsx
+src/components/ui/button.tsx
+src/components/ui/card.tsx
+src/components/ui/dialog.tsx
+src/components/ui/dropdown-menu.tsx
+src/components/ui/input.tsx
+src/components/ui/progress.tsx
+src/components/ui/select.tsx
+src/components/ui/separator.tsx
+src/components/ui/sheet.tsx
+src/components/ui/sidebar.tsx
+src/components/ui/skeleton.tsx
+src/components/ui/tabs.tsx
+src/components/ui/textarea.tsx
+src/components/ui/tooltip.tsx
+src/features/animations/components/SegmentTreePlayer.tsx
+src/features/animations/components/SegmentTreeVisualizer.tsx
+src/features/animations/data/segmentTree.ts
+src/features/animations/engines/segmentTree.ts
+src/features/animations/types.ts
+src/features/courses/api/courseService.ts
+src/features/courses/data/mockCourses.ts
+src/features/courses/hooks/useCourse.ts
+src/features/courses/hooks/useCourses.ts
+src/features/courses/types/index.ts
+src/features/lessons/components/AnimationBlockRenderer.tsx
+src/features/lessons/components/ImageBlockRenderer.tsx
+src/features/lessons/components/LessonContentRenderer.tsx
+src/features/lessons/components/PlaygroundBlockRenderer.tsx
+src/features/lessons/components/QuizBlockRenderer.tsx
+src/features/lessons/components/TextBlockRenderer.tsx
+src/features/lessons/data/mockLessonContent.ts
+src/features/lessons/data/mockLessons.ts
+src/features/lessons/types.ts
+src/features/playground/components/SQLPlayground.tsx
+src/features/playground/lib/sqlite.ts
+src/hooks/use-mobile.ts
+src/index.css
+src/layouts/AppLayout.tsx
+src/lib/utils.ts
+src/main.tsx
+src/pages/CourseDetailsPage.tsx
+src/pages/DiscoverPage.tsx
+src/pages/LearningPage.tsx
+src/routes/index.tsx
+
+================================================================================
+4. IMPORT DEPENDENCIES
+================================================================================
+
+src/App.tsx
+  -> src/App.css
+  -> src/assets/hero.png
+  -> src/assets/react.svg
+  -> src/assets/vite.svg
+
+src/components/ui/dialog.tsx
+  -> src/components/ui/button.tsx
+
+src/components/ui/sheet.tsx
+  -> src/components/ui/button.tsx
+
+src/components/ui/sidebar.tsx
+  -> src/components/ui/button.tsx
+  -> src/components/ui/input.tsx
+  -> src/components/ui/separator.tsx
+  -> src/components/ui/sheet.tsx
+  -> src/components/ui/skeleton.tsx
+  -> src/components/ui/tooltip.tsx
+  -> src/hooks/use-mobile.ts
+
+src/features/animations/components/SegmentTreePlayer.tsx
+  -> src/components/ui/button.tsx
+  -> src/features/animations/components/SegmentTreeVisualizer.tsx
+  -> src/features/animations/engines/segmentTree.ts
+  -> src/features/animations/types.ts
+
+src/features/animations/components/SegmentTreeVisualizer.tsx
+  -> src/features/animations/types.ts
+
+src/features/animations/data/segmentTree.ts
+  -> src/features/animations/engines/segmentTree.ts
+  -> src/features/animations/types.ts
+
+src/features/animations/engines/segmentTree.ts
+  -> src/features/animations/types.ts
+
+src/features/courses/api/courseService.ts
+  -> src/features/courses/data/mockCourses.ts
+  -> src/features/courses/types/index.ts
+
+src/features/courses/data/mockCourses.ts
+  -> src/features/courses/types/index.ts
+
+src/features/courses/hooks/useCourse.ts
+  -> src/features/courses/api/courseService.ts
+  -> src/features/courses/types/index.ts
+
+src/features/courses/hooks/useCourses.ts
+  -> src/features/courses/api/courseService.ts
+  -> src/features/courses/types/index.ts
+
+src/features/lessons/components/AnimationBlockRenderer.tsx
+  -> src/features/animations/components/SegmentTreePlayer.tsx
+  -> src/features/lessons/types.ts
+
+src/features/lessons/components/ImageBlockRenderer.tsx
+  -> src/features/lessons/types.ts
+
+src/features/lessons/components/LessonContentRenderer.tsx
+  -> src/features/lessons/components/AnimationBlockRenderer.tsx
+  -> src/features/lessons/components/ImageBlockRenderer.tsx
+  -> src/features/lessons/components/PlaygroundBlockRenderer.tsx
+  -> src/features/lessons/components/QuizBlockRenderer.tsx
+  -> src/features/lessons/components/TextBlockRenderer.tsx
+  -> src/features/lessons/types.ts
+
+src/features/lessons/components/PlaygroundBlockRenderer.tsx
+  -> src/features/lessons/types.ts
+  -> src/features/playground/components/SQLPlayground.tsx
+
+src/features/lessons/components/QuizBlockRenderer.tsx
+  -> src/components/ui/button.tsx
+  -> src/features/lessons/types.ts
+
+src/features/lessons/components/TextBlockRenderer.tsx
+  -> src/features/lessons/types.ts
+
+src/features/lessons/data/mockLessonContent.ts
+  -> src/features/lessons/types.ts
+
+src/features/playground/components/SQLPlayground.tsx
+  -> src/components/ui/button.tsx
+  -> src/features/playground/lib/sqlite.ts
+
+src/layouts/AppLayout.tsx
+  -> src/components/shared/ThemeToggle.tsx
+
+src/main.tsx
+  -> src/components/ui/tooltip.tsx
+  -> src/index.css
+  -> src/routes/index.tsx
+
+src/pages/CourseDetailsPage.tsx
+  -> src/components/ui/badge.tsx
+  -> src/components/ui/button.tsx
+  -> src/components/ui/card.tsx
+  -> src/components/ui/separator.tsx
+  -> src/features/courses/hooks/useCourse.ts
+
+src/pages/DiscoverPage.tsx
+  -> src/features/courses/hooks/useCourses.ts
+
+src/pages/LearningPage.tsx
+  -> src/components/ui/button.tsx
+  -> src/components/ui/progress.tsx
+  -> src/components/ui/separator.tsx
+  -> src/features/courses/data/mockCourses.ts
+  -> src/features/lessons/components/LessonContentRenderer.tsx
+  -> src/features/lessons/data/mockLessonContent.ts
+
+src/routes/index.tsx
+  -> src/layouts/AppLayout.tsx
+  -> src/pages/CourseDetailsPage.tsx
+  -> src/pages/DiscoverPage.tsx
+  -> src/pages/LearningPage.tsx
+
+================================================================================
+5. UNRESOLVED LOCAL IMPORTS
+================================================================================
+None detected.
+
+================================================================================
+6. CIRCULAR DEPENDENCY CANDIDATES
+================================================================================
+None detected.
+
+================================================================================
+7. POTENTIALLY UNREFERENCED FILES
+================================================================================
+src/components/ui/avatar.tsx
+src/components/ui/dialog.tsx
+src/components/ui/dropdown-menu.tsx
+src/components/ui/select.tsx
+src/components/ui/sidebar.tsx
+src/components/ui/tabs.tsx
+src/components/ui/textarea.tsx
+src/features/animations/data/segmentTree.ts
+src/features/lessons/data/mockLessons.ts
+src/lib/utils.ts
+
+Note: Some files are intentionally loaded dynamically or used as entry points. These are candidates for manual review, not confirmed unused files.
+
+================================================================================
+8. DUPLICATE TYPE NAMES
+================================================================================
+
+Lesson:
+  src/features/lessons/data/mockLessons.ts
+  src/features/lessons/types.ts
+
+Props:
+  src/features/animations/components/SegmentTreeVisualizer.tsx
+  src/features/lessons/components/AnimationBlockRenderer.tsx
+  src/features/lessons/components/ImageBlockRenderer.tsx
+  src/features/lessons/components/LessonContentRenderer.tsx
+  src/features/lessons/components/PlaygroundBlockRenderer.tsx
+  src/features/lessons/components/QuizBlockRenderer.tsx
+  src/features/lessons/components/TextBlockRenderer.tsx
+
+VariantProps:
+  src/components/ui/badge.tsx
+  src/components/ui/button.tsx
+  src/components/ui/sidebar.tsx
+  src/components/ui/tabs.tsx
+
+================================================================================
+9. FEATURE ORGANIZATION
+================================================================================
+
+animations/
+  engines/ (1 entries)
+  components/ (2 entries)
+  data/ (1 entries)
+
+lessons/
+  components/ (6 entries)
+  data/ (2 entries)
+
+playground/
+  lib/ (1 entries)
+  components/ (1 entries)
+
+auth/
+
+courses/
+  api/ (1 entries)
+  hooks/ (2 entries)
+  types/ (1 entries)
+  data/ (2 entries)
+
+quizzes/
+
+================================================================================
+10. CUSTOM HOOKS
+================================================================================
+src/components/ui/sidebar.tsx
+src/features/courses/hooks/useCourse.ts
+src/features/courses/hooks/useCourses.ts
+src/hooks/use-mobile.ts
+
+================================================================================
+11. SERVICES AND API FILES
+================================================================================
+src/features/courses/api/courseService.ts
+
+================================================================================
+12. MOCK DATA FILES
+================================================================================
+src/features/courses/data/mockCourses.ts
+src/features/lessons/data/mockLessonContent.ts
+src/features/lessons/data/mockLessons.ts
+
+================================================================================
+13. DIRECT MOCK IMPORTS IN UI
+================================================================================
+src/pages/LearningPage.tsx:15: import { mockCourses } from "@/features/courses/data/mockCourses";
+src/pages/LearningPage.tsx:16: import { mockLessonContent } from "@/features/lessons/data/mockLessonContent";
+
+================================================================================
+14. CONFIGURATION
+================================================================================
+
+Configuration files:
+  [FOUND] tsconfig.json
+  [FOUND] tsconfig.app.json
+  [FOUND] tsconfig.node.json
+  [FOUND] vite.config.ts
+  [FOUND] eslint.config.js
+  [MISSING] eslint.config.ts
+  [FOUND] package.json
+
+================================================================================
+15. PACKAGE INFORMATION
+================================================================================
+
+Dependencies:
+  @base-ui/react: ^1.9.0
+  @fontsource-variable/geist: ^5.3.0
+  @tailwindcss/vite: ^4.3.5
+  axios: ^1.22.0
+  class-variance-authority: ^0.7.1
+  cn: ^0.5.2
+  lucide-react: ^1.88.0
+  motion: ^15.0.1
+  react: ^19.3.1
+  react-dom: ^19.3.1
+  react-router-dom: ^7.18.7
+  recharts: ^3.11.3
+  shadcn: ^4.24.1
+  sql.js: ^1.17.0
+  tailwindcss: ^4.3.5
+  tw-animate-css: ^1.4.0
+
+Development dependencies:
+  @eslint/js: ^10.0.1
+  @types/node: ^26.6.11
+  @types/react: ^19.3.0
+  @types/react-dom: ^19.3.0
+  @types/sql.js: ^1.16.1
+  @vitejs/plugin-react: ^6.3.0
+  eslint: ^10.15.0
+  eslint-plugin-react-hooks: ^7.1.1
+  eslint-plugin-react-refresh: ^0.5.8
+  globals: ^17.14.0
+  typescript: ~6.0.3
+  typescript-eslint: ^8.73.0
+  vite: ^8.4.0
+
+Scripts:
+  dev: vite
+  build: tsc -b && vite build
+  lint: eslint .
+  preview: vite preview
+
+================================================================================
+16. BUILD CHECK
+================================================================================
+
+Build verification:
+Exit code: 0
+
+STDOUT:
+
+> frontend@0.0.0 build
+> tsc -b && vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 2892 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                              0.54 kB │ gzip:   0.32 kB
+dist/assets/geist-cyrillic-ext-wght-normal-DjL33-gN.woff2    7.42 kB
+dist/assets/geist-vietnamese-wght-normal-6IgcOCM7.woff2      8.00 kB
+dist/assets/geist-cyrillic-wght-normal-BEAKL7Jp.woff2       15.08 kB
+dist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2      16.51 kB
+dist/assets/geist-latin-wght-normal-BgDaEnEv.woff2          29.40 kB
+dist/assets/index-BrdtMFbW.css                              94.66 kB │ gzip:  15.82 kB
+dist/assets/rolldown-runtime-Dl_DZoUm.js                     0.59 kB │ gzip:   0.35 kB
+dist/assets/measure-B-Vwz827.js                              2.84 kB │ gzip:   1.27 kB
+dist/assets/drag-measure-CxgsrtyT.js                        14.74 kB │ gzip:   5.19 kB
+dist/assets/layout-fetched-B3BzWOAl.js                      36.61 kB │ gzip:  11.69 kB
+dist/assets/index-wfimWTXi.js                              598.72 kB │ gzip: 196.13 kB
+
+✓ built in 855ms
+
+STDERR:
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+================================================================================
+17. ANALYZER SUMMARY
+================================================================================
+Source files: 49
+Custom hooks: 4
+Services/API files: 1
+Mock files: 3
+Unresolved imports: 0
+Circular dependency candidates: 0
+Potentially unreferenced files: 10
+Duplicate type names: 3
+Direct mock imports in UI: 2

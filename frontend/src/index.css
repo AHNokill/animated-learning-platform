@@ -1,0 +1,476 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: "Geist Variable", sans-serif;
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* =========================================
+   LIGHT THEME — NAVY / TEAL / GREY / WHITE
+========================================= */
+
+:root {
+  color-scheme: light;
+
+  --background: #f4f7fa;
+  --foreground: #172b43;
+
+  --card: #ffffff;
+  --card-foreground: #172b43;
+
+  --popover: #ffffff;
+  --popover-foreground: #172b43;
+
+  --primary: #183e58;
+  --primary-foreground: #ffffff;
+
+  --secondary: #e8eef2;
+  --secondary-foreground: #243e52;
+
+  --muted: #edf1f4;
+  --muted-foreground: #596b7c;
+
+  --accent: #dcefeb;
+  --accent-foreground: #116b69;
+
+  --destructive: #c43d4b;
+
+  --border: #dce4e9;
+  --input: #d5dfe6;
+  --ring: #168b87;
+
+  --chart-1: #183e58;
+  --chart-2: #168b87;
+  --chart-3: #6686a0;
+  --chart-4: #54aaa3;
+  --chart-5: #405c78;
+
+  --radius: 0.85rem;
+
+  --sidebar: #edf2f5;
+  --sidebar-foreground: #172b43;
+  --sidebar-primary: #183e58;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #dcefeb;
+  --sidebar-accent-foreground: #116b69;
+  --sidebar-border: #dce4e9;
+  --sidebar-ring: #168b87;
+}
+
+/* =========================================
+   DARK THEME — BLACK / MAGENTA / PURPLE
+========================================= */
+
+.dark {
+  color-scheme: dark;
+
+  --background: #08070d;
+  --foreground: #f2eff9;
+
+  --card: #15101f;
+  --card-foreground: #f2eff9;
+
+  --popover: #171020;
+  --popover-foreground: #f2eff9;
+
+  --primary: #7545c8;
+  --primary-foreground: #ffffff;
+
+  --secondary: #211a2e;
+  --secondary-foreground: #e8e1f5;
+
+  --muted: #211b2b;
+  --muted-foreground: #aaa0bb;
+
+  --accent: #3a1837;
+  --accent-foreground: #ff65c5;
+
+  --destructive: #e45b70;
+
+  --border: rgb(181 138 255 / 16%);
+  --input: rgb(181 138 255 / 20%);
+  --ring: #a878ed;
+
+  --chart-1: #7545c8;
+  --chart-2: #a5b4fc;
+  --chart-3: #ff00a8;
+  --chart-4: #b58aff;
+  --chart-5: #8c65d5;
+
+  --sidebar: #100c18;
+  --sidebar-foreground: #f2eff9;
+  --sidebar-primary: #a878ed;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #32182f;
+  --sidebar-accent-foreground: #ff65c5;
+  --sidebar-border: rgb(181 138 255 / 15%);
+  --sidebar-ring: #a878ed;
+}
+
+/* =========================================
+   GLOBAL BASE
+========================================= */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    min-height: 100vh;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  ::selection {
+    background: rgb(117 69 200 / 30%);
+    color: white;
+  }
+}
+
+/* =========================================
+   HORIZON BACKGROUND
+========================================= */
+
+@layer utilities {
+  .horizon-background {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    background:
+      radial-gradient(
+        ellipse 75% 45% at 50% 100%,
+        rgb(117 69 200 / 19%),
+        transparent 75%
+      ),
+      radial-gradient(
+        ellipse 50% 35% at 50% 100%,
+        rgb(255 0 168 / 8%),
+        transparent 80%
+      ),
+      var(--background);
+  }
+
+  .horizon-glow {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .horizon-glow::before {
+    content: "";
+    position: absolute;
+    inset: auto 5% -2rem 5%;
+    height: 8rem;
+    background: radial-gradient(
+      ellipse,
+      rgb(117 69 200 / 25%),
+      transparent 70%
+    );
+    filter: blur(35px);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  /* LIQUID GLASS */
+
+  .glass {
+    background: rgb(255 255 255 / 4%);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgb(255 255 255 / 9%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 7%),
+      0 12px 40px rgb(0 0 0 / 15%);
+  }
+
+  .glass-strong {
+    background: rgb(20 14 32 / 78%);
+    backdrop-filter: blur(32px) saturate(180%);
+    -webkit-backdrop-filter: blur(32px) saturate(180%);
+    border: 1px solid rgb(181 138 255 / 17%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 8%),
+      0 16px 50px rgb(0 0 0 / 25%);
+  }
+
+  .glass-hover {
+    transition:
+      border-color 250ms ease,
+      background 250ms ease,
+      box-shadow 250ms ease,
+      transform 250ms ease;
+  }
+
+  .glass-hover:hover {
+    border-color: rgb(181 138 255 / 35%);
+    background: rgb(117 69 200 / 10%);
+    box-shadow: 0 8px 35px rgb(117 69 200 / 12%);
+  }
+
+  /* GLOW */
+
+  .glow-purple {
+    box-shadow: 0 0 25px rgb(117 69 200 / 25%);
+  }
+
+  .glow-magenta {
+    box-shadow: 0 0 25px rgb(255 0 168 / 22%);
+  }
+
+  /* GRADIENT TEXT */
+
+  .text-gradient {
+    background: linear-gradient(
+      110deg,
+      #ff00a8,
+      #b58aff,
+      #a5b4fc
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .border-glow {
+    border-color: rgb(181 138 255 / 30%);
+  }
+}
+
+/* =========================================
+   LIGHT THEME — BACKGROUND
+========================================= */
+
+:root:not(.dark) .horizon-background {
+  background:
+    radial-gradient(
+      ellipse 75% 45% at 50% 100%,
+      rgb(22 139 135 / 10%),
+      transparent 75%
+    ),
+    radial-gradient(
+      ellipse 50% 35% at 50% 100%,
+      rgb(24 62 88 / 6%),
+      transparent 80%
+    ),
+    var(--background);
+}
+
+/* =========================================
+   LIGHT THEME — GLASS
+========================================= */
+
+:root:not(.dark) .glass {
+  background: rgb(255 255 255 / 68%);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid rgb(24 62 88 / 10%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 95%),
+    0 12px 35px rgb(24 62 88 / 6%);
+}
+
+:root:not(.dark) .glass-strong {
+  background: rgb(255 255 255 / 88%);
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  border: 1px solid rgb(24 62 88 / 12%);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 12px 35px rgb(24 62 88 / 8%);
+}
+
+:root:not(.dark) .glass-hover:hover {
+  border-color: rgb(22 139 135 / 35%);
+  background: rgb(255 255 255 / 92%);
+  box-shadow: 0 12px 35px rgb(22 139 135 / 10%);
+}
+
+:root:not(.dark) .horizon-glow::before {
+  background: radial-gradient(
+    ellipse,
+    rgb(22 139 135 / 13%),
+    transparent 70%
+  );
+}
+
+/* =========================================
+   LIGHT THEME — GRADIENT TEXT
+========================================= */
+
+:root:not(.dark) .text-gradient {
+  background: linear-gradient(
+    110deg,
+    #183e58,
+    #087e7b,
+    #55aaa3
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* =========================================
+   LIGHT THEME — DISCOVER PAGE
+========================================= */
+
+/* Hero panel */
+
+:root:not(.dark) .discover-page section.bg-\[\#100C19\]\/75 {
+  background: rgb(255 255 255 / 86%);
+  border-color: rgb(24 62 88 / 12%);
+  box-shadow: 0 20px 55px rgb(24 62 88 / 8%);
+}
+
+/* Hero headings */
+
+:root:not(.dark) .discover-page h1 {
+  color: #172f48;
+}
+
+/* Secondary hero text */
+
+:root:not(.dark) .discover-page [class*="text-white/"] {
+  color: #526477 !important;
+}
+
+/* Search input */
+
+:root:not(.dark) .discover-page input {
+  color: #172f48;
+}
+
+:root:not(.dark) .discover-page input::placeholder {
+  color: #81909d;
+}
+
+/* Search icon */
+
+:root:not(.dark) .discover-page input ~ svg {
+  color: #168b87;
+}
+
+/* Purple category badges */
+
+:root:not(.dark) .discover-page [class*="text-[#C4A8FF]"] {
+  color: #087e7b;
+}
+
+:root:not(.dark) .discover-page [class*="text-[#B58AFF]"] {
+  color: #087e7b;
+}
+
+/* Purple surfaces */
+
+:root:not(.dark) .discover-page [class*="bg-[#7545C8]"] {
+  background-color: rgb(22 139 135 / 10%);
+}
+
+/* Magenta surfaces */
+
+:root:not(.dark) .discover-page [class*="bg-[#FF00A8]"] {
+  background-color: rgb(22 139 135 / 8%);
+}
+
+/* White borders */
+
+:root:not(.dark) .discover-page [class*="border-white"] {
+  border-color: rgb(24 62 88 / 12%);
+}
+
+/* Featured and regular cards */
+
+:root:not(.dark) .discover-page .glass {
+  color: #172f48;
+}
+
+/* Course card text */
+
+:root:not(.dark) .discover-page h2,
+:root:not(.dark) .discover-page h3 {
+  color: #172f48;
+}
+
+/* Icons */
+
+:root:not(.dark) .discover-page svg {
+  flex-shrink: 0;
+}
+
+/* Category hover */
+
+:root:not(.dark) .discover-page button:hover {
+  color: #087e7b;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
